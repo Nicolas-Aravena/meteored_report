@@ -18,19 +18,33 @@ class MenuItem{
 
 const appMenuItems = <MenuItem> [
 
-
-  MenuItem(
-    title: 'Botones', 
-    subTitle: 'Varios botones en Flutter', 
-    link: "/buttons", 
-    icon: Icons.smart_button_outlined
+    MenuItem(
+    title: 'temperatura', 
+    subTitle: 'temperatura', 
+    link: "/temperature", 
+    icon: Icons.wb_sunny_outlined
     ),
 
   MenuItem(
-    title: 'Tarjetas', 
-    subTitle: 'Un contenedor estilizado', 
-    link: "/card", 
-    icon: Icons.credit_card
+    title: 'viento', 
+    subTitle: 'viento', 
+    link: "/wind", 
+    icon: Icons.wind_power_outlined
     ),
+
+  MenuItem(
+    title: 'humedad', 
+    subTitle: 'humedad', 
+    link: "/humidity", 
+    icon: Icons.water_outlined
+    ),
+
+  MenuItem(
+    title: 'tiempo dias', 
+    subTitle: 'tiempo de los siguientes dias', 
+    link: "/time_days", 
+    icon: Icons.calendar_month_outlined
+    ),
+
 
 ];
