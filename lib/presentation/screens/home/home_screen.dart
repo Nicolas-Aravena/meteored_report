@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:meteored_report/menu/menu_items.dart';
 
 
+
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -54,7 +55,9 @@ class _CustomListTile extends StatelessWidget {
       title: Text(menuItem.title),
       subtitle: Text(menuItem.subTitle, style: TextStyle(color: colors.primary)),
       onTap: () {
-        //TODO: navegar a otra pantalla
+
+        Navigator.pushNamed(context, menuItem.link);
+
       },
     );
   }
