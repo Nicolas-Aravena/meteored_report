@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:meteored_report/menu/menu_items.dart';
 
 
@@ -55,9 +56,7 @@ class _CustomListTile extends StatelessWidget {
       title: Text(menuItem.title),
       subtitle: Text(menuItem.subTitle, style: TextStyle(color: colors.primary)),
       onTap: () {
-
-        Navigator.pushNamed(context, menuItem.link);
-
+        context.push(menuItem.link);
       },
     );
   }
