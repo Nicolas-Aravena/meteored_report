@@ -19,6 +19,18 @@ final  appRouter = GoRouter(
     ),
 
     GoRoute(
+      path: '/saved_location',
+      name: SavedLocationScreen.name,
+      builder: ( context,  state) => SavedLocationScreen()
+    ),
+
+    GoRoute(
+      path: '/search',
+      name: SearchLocationScreen.name,
+      builder: ( context,  state) => SearchLocationScreen()
+    ),
+
+    GoRoute(
       path: '/temperature',
       name: TemperatureScreen.name,
       builder: ( context,  state) => TemperatureScreen()

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class TemperatureScreen extends StatelessWidget {
 
@@ -13,6 +14,12 @@ class TemperatureScreen extends StatelessWidget {
         title: const Text('Temperature Screen'),
       ),
       body: const Placeholder(),
+      floatingActionButton: FloatingActionButton(
+      child: Icon(Icons.arrow_back_ios_new_rounded),
+      onPressed: (){
+        context.pop();
+        }
+      ),
     );
   }
 }

@@ -15,36 +15,49 @@ class MenuItem{
   });
 }
 
-
 const appMenuItems = <MenuItem> [
 
   MenuItem(
-    title: 'temperatura', 
-    subTitle: 'temperatura', 
-    link: "/temperature", 
-    icon: Icons.wb_sunny_outlined
-    ),
-
-  MenuItem(
-    title: 'viento', 
-    subTitle: 'viento', 
-    link: "/wind", 
-    icon: Icons.wind_power_outlined
-    ),
-
-  MenuItem(
-    title: 'humedad', 
+    title: 'Humedad', 
     subTitle: 'humedad', 
     link: "/humidity", 
     icon: Icons.water_outlined
     ),
 
   MenuItem(
-    title: 'tiempo dias', 
+    title: 'ubicacion guardada', 
+    subTitle: 'ubicacion', 
+    link: "/saved_location", 
+    icon: Icons.add
+    ),
+
+  MenuItem(
+    title: 'Buscar Ubicacion', 
+    subTitle: 'search', 
+    link: "/search", 
+    icon: Icons.search
+    ),
+
+
+  MenuItem(
+    title: 'Temperatura', 
+    subTitle: 'temperatura', 
+    link: "/temperature", 
+    icon: Icons.wb_sunny_outlined
+    ),
+
+  MenuItem(
+    title: 'Tiempo Dias', 
     subTitle: 'tiempo de los siguientes dias', 
     link: "/time_days", 
     icon: Icons.calendar_month_outlined
     ),
 
+  MenuItem(
+    title: 'Viento', 
+    subTitle: 'viento', 
+    link: "/wind", 
+    icon: Icons.wind_power_outlined
+    ),
 
 ];

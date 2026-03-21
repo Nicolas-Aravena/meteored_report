@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 class WindsScreen extends StatelessWidget {
 
@@ -13,6 +14,12 @@ class WindsScreen extends StatelessWidget {
         title: const Text('Wind Screen'),
       ),
       body: const Placeholder(),
+      floatingActionButton: FloatingActionButton(
+      child: Icon(Icons.arrow_back_ios_new_rounded),
+      onPressed: (){
+        context.pop();
+        }
+      ),
     );
   }
 }
