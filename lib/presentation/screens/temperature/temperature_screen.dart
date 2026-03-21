@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 class TemperatureScreen extends StatelessWidget {
+
+  static const String name = 'temperature_screen';
+
   const TemperatureScreen({super.key});
 
   @override

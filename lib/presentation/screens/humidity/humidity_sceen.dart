@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 class HumidityScreen extends StatelessWidget {
+
+  static const String name = 'humidity_screen';
+  
   const HumidityScreen({super.key});
 
   @override

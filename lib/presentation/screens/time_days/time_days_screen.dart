@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 class TimeDaysScreen extends StatelessWidget {
+
+  static const String name = 'time_days_screen';
+
   const TimeDaysScreen({super.key});
 
   @override

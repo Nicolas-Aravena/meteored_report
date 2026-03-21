@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
 class WindsScreen extends StatelessWidget {
+
+  static const String name = 'winds_screen';
+
   const WindsScreen({super.key});
 
   @override

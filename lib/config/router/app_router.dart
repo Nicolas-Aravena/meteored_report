@@ -8,27 +8,32 @@ final  appRouter = GoRouter(
 
     GoRoute(
       path: '/',
-      builder: ( context,  state) =>   HomeScreen()
-    ),
-
-    GoRoute(
-      path: '/temperature',
-      builder: ( context,  state) =>   TemperatureScreen()
-    ),
-
-    GoRoute(
-      path: '/wind',
-      builder: ( context,  state) =>   WindsScreen()
-    ),
-
-    GoRoute(
-      path: '/time_days',
-      builder: ( context,  state) =>   TimeDaysScreen()
+      name: HomeScreen.name,
+      builder: ( context,  state) => HomeScreen()
     ),
 
     GoRoute(
       path: '/humidity',
-      builder: ( context,  state) =>   HumidityScreen()
+      name: HumidityScreen.name,
+      builder: ( context,  state) => HumidityScreen()
+    ),
+
+    GoRoute(
+      path: '/temperature',
+      name: TemperatureScreen.name,
+      builder: ( context,  state) => TemperatureScreen()
+    ),
+
+    GoRoute(
+      path: '/time_days',
+      name: TimeDaysScreen.name,
+      builder: ( context,  state) => TimeDaysScreen()
+    ),
+
+    GoRoute(
+      path: '/wind',
+      name: WindsScreen.name,
+      builder: ( context,  state) => WindsScreen()
     ),
 
   ],
