@@ -53,10 +53,36 @@ class _ButtonsView extends StatelessWidget {
               onPressed: (){},
               icon: Icon(Icons.circle_outlined),
               label: const Text('Santiago'),
-              )
+              ),
+
+            const CustomButton(),
 
 
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class CustomButton extends StatelessWidget {
+  const CustomButton({super.key});
+  @override
+  Widget build(BuildContext context) {
+
+    final colors = Theme.of(context).colorScheme;
+
+    return ClipRRect(
+      borderRadius: BorderRadius.circular(20),
+      child: Material(
+        color:colors.primary,
+        //color:Colors.grey,
+        child: InkWell(
+          onTap: () {},
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 100, vertical: 10),
+            child: Text('Mawidanshe', style:TextStyle(color: Colors.white))
+            ),
         ),
       ),
     );
