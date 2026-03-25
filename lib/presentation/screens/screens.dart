@@ -1,3 +1,5 @@
+export 'package:meteored_report/presentation/screens/settings_screen/settings_screen.dart';
+
 export 'package:meteored_report/presentation/screens/animated/animated_screen.dart';
 export 'package:meteored_report/presentation/screens/app_tutorial/app_tutorial_screen.dart';
 export 'package:meteored_report/presentation/screens/infinite_scroll/infinite_scroll_screen.dart';
@@ -11,3 +13,4 @@ export 'package:meteored_report/presentation/screens/humidity/humidity_screen.da
 export 'package:meteored_report/presentation/screens/temperature/temperature_screen.dart';
 export 'package:meteored_report/presentation/screens/time_days/time_days_screen.dart';
 export 'package:meteored_report/presentation/screens/wind/winds_screen.dart';
+

@@ -48,6 +48,12 @@ final  appRouter = GoRouter(
       builder: ( context,  state) => WindsScreen()
     ),
 
+    GoRoute(
+      path: '/settings_screen',
+      name: SettingsScreen.name,
+      builder: ( context,  state) => SettingsScreen()
+    ),
+
   ],
 );
 

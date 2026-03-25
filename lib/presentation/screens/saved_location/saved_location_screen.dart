@@ -3,7 +3,7 @@ import 'package:go_router/go_router.dart';
 
 class SavedLocationScreen extends StatelessWidget {
 
-  static const String name = 'saved_location_screen';
+  static const String name = 'saved_location';
   
   const SavedLocationScreen({super.key});
 
@@ -11,7 +11,7 @@ class SavedLocationScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Search Screen'),
+        title: const Text('Saved location Screen'),
       ),
       body: _ButtonsView(),
       floatingActionButton: FloatingActionButton(
@@ -23,7 +23,6 @@ class SavedLocationScreen extends StatelessWidget {
     );
   }
 }
-
       
             //TODO: agregar logica de botonnes donde al apretar un boton muestre el 
             //nombre de la ciudad y al seleccionarlo se cambie a esa informacion se actualise el home y te mande a lahome
@@ -38,13 +37,21 @@ class _ButtonsView extends StatelessWidget {
       width: double.infinity,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 20),
-        child: Wrap(
+        child: Column(
           spacing: 10,
-          alignment: WrapAlignment.center,
+          //alignment: WrapAlignment.center,
           children: [
 
             FilledButton.icon(
-              onPressed: (){},
+              onPressed: (){
+                showAboutDialog(
+                  context: context, 
+                  children: [
+                    const Text('Licencias ocupadas en la aplicacion')
+                    ]
+              );
+                
+              },
               icon: Icon(Icons.circle_rounded),
               label: const Text('Pitrufquen'),
               ),
@@ -67,6 +74,7 @@ class _ButtonsView extends StatelessWidget {
 
 class CustomButton extends StatelessWidget {
   const CustomButton({super.key});
+
   @override
   Widget build(BuildContext context) {
 
@@ -75,14 +83,23 @@ class CustomButton extends StatelessWidget {
     return ClipRRect(
       borderRadius: BorderRadius.circular(20),
       child: Material(
-        color:colors.primary,
-        //color:Colors.grey,
+        color: colors.primary,
         child: InkWell(
           onTap: () {},
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 100, vertical: 10),
-            child: Text('Mawidanshe', style:TextStyle(color: Colors.white))
+            padding: const EdgeInsets.symmetric(horizontal: 150, vertical: 15),
+            child: Row(
+              mainAxisSize: MainAxisSize.min, // importante
+              children: [
+                Icon(Icons.circle_rounded, color: Colors.white),
+                const SizedBox(width: 10),
+                Text(
+                  'Mawidanshe',
+                  style: TextStyle(color: Colors.white),
+                ),
+              ],
             ),
+          ),
         ),
       ),
     );

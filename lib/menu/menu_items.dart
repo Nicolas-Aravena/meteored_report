@@ -60,4 +60,11 @@ const appMenuItems = <MenuItem> [
     icon: Icons.wind_power_outlined
     ),
 
+  MenuItem(
+    title: 'Ajustes', 
+    subTitle: 'Asjustes de la aplicacion', 
+    link: "/settings_screen", 
+    icon: Icons.settings
+    ),
+
 ];
