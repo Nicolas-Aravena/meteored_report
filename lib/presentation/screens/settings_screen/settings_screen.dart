@@ -64,6 +64,55 @@ class _ButtonsView extends StatelessWidget {
 
             const _CustomButton(),
 
+            SizedBox(
+              
+              child: StatusChip(            
+                label: "Pending",
+                color: Color(0xFFF4A261),
+                icon: Icons.warning_amber_rounded,
+                onPressed: () {}
+                ),
+            ),
+            StatusChip(
+              label: "In progress",
+              color: Color(0xFF4A90E2),
+              icon: Icons.autorenew,
+              onPressed: () {}
+              ),
+            StatusChip(
+              label: "Submitted",
+              color: Color(0xFF6C63FF),
+              icon: Icons.send,
+              onPressed: () {}
+              ),
+            
+            StatusChip(
+              label: "In review",
+              color: Color(0xFFF4B860),
+              icon: Icons.rate_review,
+              onPressed: () {}
+              ),
+            StatusChip(
+              label: "Success",
+              color: Color(0xFF4CAF50),
+              icon: Icons.check_circle,
+              onPressed: () {}
+              ),
+            StatusChip(
+              label: "Failed",
+              color: Color(0xFFE76F51),
+              icon: Icons.cancel,
+              onPressed: () {}
+             ),
+            SizedBox(
+              child: StatusChip(
+                label: "Expired",
+                color: Colors.grey,
+                icon: Icons.access_time,
+                onPressed: () {}
+               ),
+            ),
+
 
           ],
         ),
@@ -73,7 +122,7 @@ class _ButtonsView extends StatelessWidget {
 }
 
 class _CustomButton extends StatelessWidget {
-  const _CustomButton({super.key});
+  const _CustomButton();
 
   @override
   Widget build(BuildContext context) {
@@ -106,6 +155,124 @@ class _CustomButton extends StatelessWidget {
                 ),
               ],
             ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/*
+class StatusChip extends StatelessWidget {
+  final String label;
+  final Color color;
+  final IconData icon;
+  final VoidCallback onPressed; 
+
+  const StatusChip({
+    super.key,
+    required this.label,
+    required this.color,
+    required this.icon,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material( 
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onPressed, //
+        borderRadius: BorderRadius.circular(30),
+        child: Container(
+          width: 200,
+          height: 50,
+          padding: const EdgeInsets.symmetric(horizontal: 14),
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center, 
+            children: [
+              Icon(icon, color: Colors.white, size: 18),
+              const SizedBox(width: 8),
+              Text(
+                label,
+                style: const TextStyle(
+                  color: Colors.white,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+*/
+
+class StatusChip extends StatelessWidget {
+  final String label;
+  final Color color;
+  final IconData icon;
+  final VoidCallback onPressed; 
+
+  const StatusChip({
+    super.key,
+    required this.label,
+    required this.color,
+    required this.icon,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Material( 
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onPressed,
+        borderRadius: BorderRadius.circular(30),
+        child: Container(
+          width: 200,
+          height: 55,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.circular(30),
+          ),
+          child: Stack(
+            children: [
+
+              // 🔹 ICONO (posición fija en px desde la izquierda)
+              Positioned(
+                left: 43, // 👈 control exacto en píxeles
+                top: 0,
+                bottom: 0,
+                child: Center(
+                  child: Icon(icon, color: Colors.white, size: 20),
+                ),
+              ),
+
+              // 🔹 TEXTO (centrado real del botón)
+            // 🔹 TEXTO (posición exacta también)
+              Positioned(
+                left: 75, //  aquí mandas tú (px)
+                top: 0,
+                bottom: 0,
+                child: Center(
+                  child: Text(
+                    label,
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontWeight: FontWeight.w600,
+                    ),
+                  ),
+                ),
+              ),
+
+            ],
           ),
         ),
       ),
