@@ -67,4 +67,12 @@ const appMenuItems = <MenuItem> [
     icon: Icons.settings
     ),
 
+    MenuItem(
+    title: 'Ajustes', 
+    subTitle: 'Asjustes de la aplicacion', 
+    link: "/app_tutorial_screen", 
+    icon: Icons.tungsten_outlined
+    ),
+
+
 ];

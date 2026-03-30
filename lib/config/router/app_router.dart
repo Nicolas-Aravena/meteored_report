@@ -54,6 +54,12 @@ final  appRouter = GoRouter(
       builder: ( context,  state) => SettingsScreen()
     ),
 
+    GoRoute(
+      path: '/app_tutorial_screen',
+      name: AppTutorialScreen.name,
+      builder: ( context,  state) => AppTutorialScreen()
+    ),
+
   ],
 );
 
