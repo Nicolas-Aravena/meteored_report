@@ -13,7 +13,7 @@ class SettingsScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Search Screen'),
       ),
-      body: _ButtonsView(),
+      body: ButtonsSettings(),
       floatingActionButton: FloatingActionButton(
       child: const Icon(Icons.arrow_back_ios_new_rounded),
       onPressed: (){
@@ -28,11 +28,16 @@ class SettingsScreen extends StatelessWidget {
             //nombre de la ciudad y al seleccionarlo se cambie a esa informacion se actualise el home y te mande a lahome
             // el boton de la hubicacion ocupa en ese momento tendra un color verde
 
-class _ButtonsView extends StatelessWidget {
-  const _ButtonsView();
+class ButtonsSettings extends StatelessWidget {
+  const ButtonsSettings();
+
+  
 
   @override
   Widget build(BuildContext context) {
+
+    //bool isDark = true;
+
     return SizedBox(
       width: double.infinity,
       child: Padding(
@@ -113,6 +118,15 @@ class _ButtonsView extends StatelessWidget {
                ),
             ),
 
+/*
+            SwitchListTile(
+              title: const Text('Modo oscuro'),
+              subtitle: const Text('controles adicionales'),
+              value:  isDark, 
+              onChanged: (value) => setState((){
+                isDark = ! isDark;
+              }))
+*/
 
           ],
         ),
