@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:meteored_report/menu/menu_items.dart';
+import 'package:meteored_report/presentation/widgets/side_menu.dart';
 
 
 
@@ -16,7 +17,8 @@ class HomeScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Meteored Report'),
       ),
-      body: _HomeView(),
+      body: const _HomeView(),
+      drawer: const SideMenu(),
     );
   }
 }

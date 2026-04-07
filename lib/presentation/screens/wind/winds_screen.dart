@@ -1,6 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
+class WindCard {
+  final double elevation;
+  final String label;
+
+  WindCard({
+    required this.elevation,
+    required this.label,
+  });
+}
+
 class WindsScreen extends StatelessWidget {
 
   static const String name = 'winds_screen';
@@ -9,18 +19,55 @@ class WindsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
+    final int cantidad = 20;
+
+    final List<WindCard> cards = List.generate(
+      cantidad,
+      (index) => WindCard(
+        elevation: 0.0,
+        label: 'Datos ${index + 1}',
+      ),
+    );
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Wind Screen'),
       ),
-      body: const Placeholder(),
+
+      body: ListView.builder(
+        itemCount: cards.length,
+        itemBuilder: (context, index) {
+
+          final card = cards[index];
+
+          return Card(
+            elevation: card.elevation,
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: ListTile(
+              leading: const Icon(Icons.air),
+              title: Text(
+                card.label,
+                style: const TextStyle(fontSize: 16),
+              ),
+              onTap: () {},
+            ),
+          );
+          
+        },
+      
+
+      ),
+      
       floatingActionButton: FloatingActionButton(
-      child: Icon(Icons.arrow_back_ios_new_rounded),
-      onPressed: (){
-        context.pop();
-        }
+        child: const Icon(Icons.arrow_back_ios_new_rounded),
+        onPressed: () {
+          context.pop();
+        },
       ),
     );
   }
 }
-

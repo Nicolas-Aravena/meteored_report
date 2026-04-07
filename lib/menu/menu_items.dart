@@ -18,13 +18,6 @@ class MenuItem{
 const appMenuItems = <MenuItem> [
 
   MenuItem(
-    title: 'Humedad', 
-    subTitle: 'humedad', 
-    link: "/humidity", 
-    icon: Icons.water_outlined
-    ),
-
-  MenuItem(
     title: 'ubicacion guardada', 
     subTitle: 'ubicacion', 
     link: "/saved_location", 
@@ -38,6 +31,19 @@ const appMenuItems = <MenuItem> [
     icon: Icons.search
     ),
 
+  MenuItem(
+    title: 'Tiempo Dias', 
+    subTitle: 'tiempo de los siguientes dias', 
+    link: "/time_days", 
+    icon: Icons.calendar_month_outlined
+    ),
+
+  MenuItem(
+    title: 'Humedad', 
+    subTitle: 'humedad', 
+    link: "/humidity", 
+    icon: Icons.water_outlined
+    ),
 
   MenuItem(
     title: 'Temperatura', 
@@ -47,17 +53,17 @@ const appMenuItems = <MenuItem> [
     ),
 
   MenuItem(
-    title: 'Tiempo Dias', 
-    subTitle: 'tiempo de los siguientes dias', 
-    link: "/time_days", 
-    icon: Icons.calendar_month_outlined
-    ),
-
-  MenuItem(
     title: 'Viento', 
     subTitle: 'viento', 
     link: "/wind", 
     icon: Icons.wind_power_outlined
+    ),
+
+    MenuItem(
+    title: 'Tutorial', 
+    subTitle: 'Asjustes de la aplicacion', 
+    link: "/app_tutorial_screen", 
+    icon: Icons.tungsten_outlined
     ),
 
   MenuItem(
@@ -66,13 +72,5 @@ const appMenuItems = <MenuItem> [
     link: "/settings_screen", 
     icon: Icons.settings
     ),
-
-    MenuItem(
-    title: 'Ajustes', 
-    subTitle: 'Asjustes de la aplicacion', 
-    link: "/app_tutorial_screen", 
-    icon: Icons.tungsten_outlined
-    ),
-
 
 ];

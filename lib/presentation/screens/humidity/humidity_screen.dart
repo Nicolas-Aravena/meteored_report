@@ -43,7 +43,7 @@ class _CardsView extends StatelessWidget {
           ...cards.map((card) => _CardType1(elevation: card['elevation'], label: card['label'])),
           ...cards.map((card) => _CardType2(elevation: card['elevation'], label: card['label'])),
           ...cards.map((card) => _CardType3(elevation: card['elevation'], label: card['label'])),
-          ...cards.map((card) => _CardType4(elevation: card['elevation'], label: card['label'])),
+          ...cards.map((card) => CardType4(elevation: card['elevation'], label: card['label'])),
           const SizedBox(height: 110),
         ],
       ),
@@ -263,12 +263,12 @@ class _CardType4 extends StatelessWidget {
 }
 */
 
-class _CardType4 extends StatelessWidget {
+class CardType4 extends StatelessWidget {
 
   final String label;
   final double elevation;
 
-  const _CardType4({
+  const CardType4({
     required this.label,
     required this.elevation
 
