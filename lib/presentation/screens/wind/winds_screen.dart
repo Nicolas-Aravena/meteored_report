@@ -40,13 +40,20 @@ class WindsScreen extends StatelessWidget {
         itemBuilder: (context, index) {
 
           final card = cards[index];
+          final colors = Theme.of(context).colorScheme;
 
           return Card(
             elevation: card.elevation,
-            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(12),
+              borderRadius: const BorderRadius.all(Radius.circular(20)),
+              side: BorderSide(
+              color: colors.outline
+
+            )
             ),
+            
+            /*
             child: ListTile(
               leading: const Icon(Icons.air),
               title: Text(
@@ -55,12 +62,36 @@ class WindsScreen extends StatelessWidget {
               ),
               onTap: () {},
             ),
-          );
-          
-        },
-      
+*/
 
+            child: InkWell(
+              onTap: () {},
+              child: SizedBox(
+                width: double.infinity,
+                height: 100,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 10),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.air, size: 30),
+                      const SizedBox(width: 10),
+                                        
+                        Text(
+                        card.label,
+                        style: const TextStyle(
+                          fontSize: 18,
+                        ),
+                      ),
+                    ]
+                  ),
+                ),
+              ),
+            )
+          );
+        },
       ),
+      
+      //drawer: const SideMenu(),
       
       floatingActionButton: FloatingActionButton(
         child: const Icon(Icons.arrow_back_ios_new_rounded),

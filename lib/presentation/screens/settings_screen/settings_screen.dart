@@ -92,10 +92,17 @@ class ButtonsSettings extends StatelessWidget {
               ),
             
             StatusChip(
-              label: "In review",
+              label: "Licencias",
               color: Color(0xFFF4B860),
               icon: Icons.rate_review,
-              onPressed: () {}
+              onPressed: () {
+                  showAboutDialog(
+                    context: context, 
+                    children: [
+                      const Text('Licencias ocupadas en la aplicacion')
+                      ]
+                );
+              }
               ),
             StatusChip(
               label: "Success",
