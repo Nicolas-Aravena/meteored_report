@@ -1,15 +1,24 @@
 import 'package:flutter/material.dart';
 
-const colorList = <Color>[
-  Colors.blue,
-  Colors.teal,
-  Colors.green,
-  Colors.red,
-  Colors.purple,
-  Colors.deepPurple,
-  Colors.orange,
-  Colors.pink,
-  Colors.pinkAccent
+
+
+class AppColor {
+  final String name;
+  final Color color;
+
+  const AppColor(this.name, this.color);
+}
+
+const colorList = <AppColor>[
+  AppColor('Blue', Colors.blue),
+  AppColor('Teal', Colors.teal),
+  AppColor('Green', Colors.green),
+  AppColor('Red', Colors.red),
+  AppColor('Purple', Colors.purple),
+  AppColor('Deep Purple', Colors.deepPurple),
+  AppColor('Orange', Colors.orange),
+  AppColor('Pink', Colors.pink),
+  AppColor('Pink Accent', Colors.pinkAccent),
 ];
 
 class AppTheme {
@@ -27,7 +36,7 @@ class AppTheme {
   ThemeData getTheme() => ThemeData(
     useMaterial3: true,
     brightness: isDarkmode ? Brightness.dark : Brightness.light,
-    colorSchemeSeed: colorList[selectedColor],
+    colorSchemeSeed: colorList[selectedColor].color,
   ) ;
 
   //AppTheme copyWith() =>  AppTheme();

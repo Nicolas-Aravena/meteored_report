@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:meteored_report/config/theme/app_theme.dart';
 import 'package:meteored_report/presentation/providers/theme_provider.dart';
 
 
@@ -41,27 +42,35 @@ class _ThemeChangerView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, ref) {
 
-    final List<Color> colors = ref.watch(colorListProvider);
+    final List<AppColor> colors = ref.watch(colorListProvider);
     final int selectedColor = ref.watch(selectedColorProvider);
 
-    return ListView.builder(
-      itemCount: colors.length,
-      itemBuilder: (context, index){
-        final Color color = colors[index];
+    return RadioGroup<int>(
+      groupValue: selectedColor,
+      onChanged: (value) {
+        ref.read(selectedColorProvider.notifier).state = value!;
+      },
+      child: ListView.builder(
+        itemCount: colors.length,
+        itemBuilder: (context, index) {
+          final AppColor item = colors[index];
 
-        return RadioGroup<int>(
-            groupValue: selectedColor,
-            onChanged: (value) {
-              ref.read(selectedColorProvider.notifier).state = value!;
-            },
-          child: RadioListTile(
-            title: Text('Este color', style: TextStyle(color: color)),
-            subtitle: Text('${color.toARGB32()}'),
-            activeColor: color,
+          return RadioListTile<int>(
             value: index,
-          ),
-        );
-      }
+            title: Row(
+              children: [
+                CircleAvatar(
+                  backgroundColor: item.color,
+                  radius: 8,
+                ),
+                const SizedBox(width: 10),
+                Text(item.name),
+              ],
+            ),
+            activeColor: item.color,
+          );
+        },
+      ),
     );
   }
 }
