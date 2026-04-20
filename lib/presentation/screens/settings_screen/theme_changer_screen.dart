@@ -43,22 +43,23 @@ class _ThemeChangerView extends ConsumerWidget {
 
     final List<Color> colors = ref.watch(colorListProvider);
     final int selectedColor = ref.watch(selectedColorProvider);
-    final bool isDarkmode = ref.watch(isDarkmodeProvider);
 
     return ListView.builder(
       itemCount: colors.length,
       itemBuilder: (context, index){
         final Color color = colors[index];
 
-        return RadioListTile(
-          title: Text('Este color', style: TextStyle(color: color)),
-          subtitle: Text('${color.toARGB32()}'),
-          activeColor: color,
-          value: index,
-          groupValue: selectedColor,
-          onChanged: (value){
-            ref.read(selectedColorProvider.notifier).state = index;
-          },
+        return RadioGroup<int>(
+            groupValue: selectedColor,
+            onChanged: (value) {
+              ref.read(selectedColorProvider.notifier).state = value!;
+            },
+          child: RadioListTile(
+            title: Text('Este color', style: TextStyle(color: color)),
+            subtitle: Text('${color.toARGB32()}'),
+            activeColor: color,
+            value: index,
+          ),
         );
       }
     );

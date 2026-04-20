@@ -21,13 +21,14 @@ class MainApp extends ConsumerWidget {
 
     final isDarkmode = ref.watch(isDarkmodeProvider);
     final selectedColor = ref.watch(selectedColorProvider);
-
+    //final AppTheme appTheme = ref.watch( themeNotifierProvider );
 
     return  MaterialApp.router(
       title: 'Meteored Report',
       routerConfig: appRouter,
       debugShowCheckedModeBanner: false,
       theme: AppTheme(selectedColor: selectedColor, isDarkmode: isDarkmode).getTheme(),
+      //theme: appTheme.getTheme(),
     );
   }
 }
