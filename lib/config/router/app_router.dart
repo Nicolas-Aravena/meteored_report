@@ -60,6 +60,14 @@ final  appRouter = GoRouter(
       builder: ( context,  state) => AppTutorialScreen()
     ),
 
+    GoRoute(
+      path: '/theme_changer_screen',
+      name: ThemeChangerScreen.name,
+      builder: ( context,  state) => ThemeChangerScreen()
+    ),
+
+
+
   ],
 );
 

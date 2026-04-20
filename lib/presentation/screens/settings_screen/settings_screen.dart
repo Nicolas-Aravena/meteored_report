@@ -9,11 +9,14 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+
     return Scaffold(
       appBar: AppBar(
         title: const Text('Search Screen'),
+        actions: []
       ),
       body: ButtonsSettings(),
+      
       floatingActionButton: FloatingActionButton(
       child: const Icon(Icons.arrow_back_ios_new_rounded),
       onPressed: (){
@@ -29,9 +32,7 @@ class SettingsScreen extends StatelessWidget {
             // el boton de la hubicacion ocupa en ese momento tendra un color verde
 
 class ButtonsSettings extends StatelessWidget {
-  const ButtonsSettings();
-
-  
+  const ButtonsSettings({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -84,6 +85,17 @@ class ButtonsSettings extends StatelessWidget {
               icon: Icons.autorenew,
               onPressed: () {}
               ),
+              SizedBox(
+              child: StatusChip(
+                label: "Tema",
+                color: Color(0xFF6C63FF),
+                icon: Icons.color_lens,
+                onPressed: () {
+                  context.push('/theme_changer_screen');
+                }
+               ),
+            ),
+
             StatusChip(
               label: "Submitted",
               color: Color(0xFF6C63FF),
@@ -124,6 +136,7 @@ class ButtonsSettings extends StatelessWidget {
                 onPressed: () {}
                ),
             ),
+
 
 /*
             SwitchListTile(
@@ -268,7 +281,7 @@ class StatusChip extends StatelessWidget {
 
               // 🔹 ICONO (posición fija en px desde la izquierda)
               Positioned(
-                left: 43, // 👈 control exacto en píxeles
+                left: 43, // control exacto en píxeles
                 top: 0,
                 bottom: 0,
                 child: Center(

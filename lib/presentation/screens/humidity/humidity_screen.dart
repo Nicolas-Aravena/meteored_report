@@ -269,6 +269,7 @@ class CardType4 extends StatelessWidget {
   final double elevation;
 
   const CardType4({
+    super.key, 
     required this.label,
     required this.elevation
 
