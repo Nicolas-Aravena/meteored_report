@@ -18,7 +18,9 @@ const colorList = <AppColor>[
   AppColor('Deep Purple', Colors.deepPurple),
   AppColor('Orange', Colors.orange),
   AppColor('Pink', Colors.pink),
-  AppColor('Pink Accent', Colors.pinkAccent),
+  AppColor('Pink Accent', Colors.pinkAccent),  
+  //AppColor('kabeli Seleccion', Color(0xFF7D0E8E)),
+  //AppColor('kabeli', Color(0xFF07ba18)),
 ];
 
 class AppTheme {
