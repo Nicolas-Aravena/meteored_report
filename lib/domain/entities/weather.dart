@@ -1,34 +1,87 @@
-
 class Weather {
-  final bool adult;
-  final String backdropPath;
-  final List<String> genreIds;
-  final int id;
-  final String originalLanguage;
-  final String originalTitle;
-  final String overview;
-  final double popularity;
-  final String posterPath;
-  final DateTime releaseDate;
-  final String title;
-  final bool video;
-  final double voteAverage;
-  final int voteCount;
+  final double temperature;
+  final double feelsLike;
+  final double humidity;
+
+  final double windSpeed;
+  final double windDirection;
+
+  final double pressure;
+  final double visibility;
+  final double cloudCover;
+
+  final double uvIndex;
+
+  final String conditions;
+  final String description;
+  final String icon;
+
+  final String datetime;
 
   Weather({
-    required this.adult,
-    required this.backdropPath,
-    required this.genreIds,
-    required this.id,
-    required this.originalLanguage,
-    required this.originalTitle,
-    required this.overview,
-    required this.popularity,
-    required this.posterPath,
-    required this.releaseDate,
-    required this.title,
-    required this.video,
-    required this.voteAverage,
-    required this.voteCount
+    required this.temperature,
+    required this.feelsLike,
+    required this.humidity,
+    required this.windSpeed,
+    required this.windDirection,
+    required this.pressure,
+    required this.visibility,
+    required this.cloudCover,
+    required this.uvIndex,
+    required this.conditions,
+    required this.description,
+    required this.icon,
+    required this.datetime,
+  });
+}
+
+class DailyWeather {
+  final String date;
+
+  final double tempMax;
+  final double tempMin;
+
+  final double humidity;
+  final double windSpeed;
+
+  final String conditions;
+  final String description;
+  final String icon;
+
+  final String sunrise;
+  final String sunset;
+
+  DailyWeather({
+    required this.date,
+    required this.tempMax,
+    required this.tempMin,
+    required this.humidity,
+    required this.windSpeed,
+    required this.conditions,
+    required this.description,
+    required this.icon,
+    required this.sunrise,
+    required this.sunset,
+  });
+}
+
+class HourlyWeather {
+  final String time;
+
+  final double temperature;
+  final double humidity;
+
+  final double windSpeed;
+
+  final String conditions;
+  final String icon;
+
+  HourlyWeather({
+    required this.time,
+    required this.temperature,
+    required this.humidity,
+    required this.windSpeed,
+    required this.conditions,
+    required this.icon,
   });
 }
