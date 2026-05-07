@@ -19,15 +19,15 @@ class HomeScreen extends StatelessWidget {
     return Scaffold(
       key: scaffoldKey,
       appBar: AppBar(
-        title: const Text('Meteored Report'),
+        title: const Text('Meteored Report v2'),
       ),
-      body: const _HomeView(),
+      //body: const _HomeView(),
       drawer: SideMenu(scaffoldKey: scaffoldKey,),
     );
   }
 }
 
-
+/*
 class _HomeView extends StatelessWidget {
   const _HomeView();
 
@@ -70,3 +70,4 @@ class _CustomListTile extends StatelessWidget {
     );
   }
 }
+*/

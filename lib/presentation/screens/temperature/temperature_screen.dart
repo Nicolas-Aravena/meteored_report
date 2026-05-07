@@ -13,7 +13,32 @@ class TemperatureScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('Temperature Screen'),
       ),
-      body: const Placeholder(),
+      body: ExpansionTile(
+        title: const Text('Clima Pitrufquen'),
+        subtitle: const Text('Detalles'),
+        children: const [
+
+          ListTile(
+            leading: Icon(Icons.thermostat),
+            title: Text('Temperatura'),
+            subtitle: Text('22°C'),
+          ),
+
+          ListTile(
+            leading: Icon(Icons.air),
+            title: Text('Viento'),
+            subtitle: Text('15 km/h'),
+          ),
+
+          ListTile(
+            leading: Icon(Icons.water_drop),
+            title: Text('Humedad'),
+            subtitle: Text('60%'),
+          ),
+
+        ],
+      ),
+            
       floatingActionButton: FloatingActionButton(
       child: Icon(Icons.arrow_back_ios_new_rounded),
       onPressed: (){

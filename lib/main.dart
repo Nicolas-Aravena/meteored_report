@@ -3,9 +3,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meteored_report/config/router/app_router.dart';
 import 'package:meteored_report/config/theme/app_theme.dart';
 import 'package:meteored_report/presentation/providers/theme_provider.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
+Future <void> main() async{
 
-void main() {
+  await dotenv.load(fileName: '.env');
+
   runApp(
     const ProviderScope(
       child: MainApp()
