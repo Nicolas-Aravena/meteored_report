@@ -1,4 +1,4 @@
-import 'package:meteored_report/domain/infrastructure/models/hourly_weather.dart';
+import 'package:meteored_report/infrastructure/models/hourly_weather_model.dart';
 
 class DailyWeather {
   final String datetime;

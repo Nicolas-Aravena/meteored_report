@@ -4,8 +4,8 @@
 
 import 'dart:convert';
 
-import 'package:meteored_report/domain/infrastructure/models/current_weather.dart';
-import 'package:meteored_report/domain/infrastructure/models/daily_weather.dart';
+import 'package:meteored_report/infrastructure/models/current_weather_model.dart';
+import 'package:meteored_report/infrastructure/models/daily_weather_model.dart';
 
 WeatherResponse weatherResponseFromJson(String str) {
   return WeatherResponse.fromJson(json.decode(str));

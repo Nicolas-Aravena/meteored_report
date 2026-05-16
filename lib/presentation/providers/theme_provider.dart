@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/legacy.dart';
 import 'package:meteored_report/config/theme/app_theme.dart';
-
 
 final colorListProvider = Provider<List<AppColor>>((ref) {
   return colorList;

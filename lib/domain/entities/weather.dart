@@ -18,6 +18,9 @@ class Weather {
 
   final String datetime;
 
+  final List<DailyWeather> dailyForecast;
+  final List<HourlyWeather> hourlyForecast;
+
   Weather({
     required this.temperature,
     required this.feelsLike,
@@ -32,6 +35,8 @@ class Weather {
     required this.description,
     required this.icon,
     required this.datetime,
+    required this.dailyForecast,
+    required this.hourlyForecast,
   });
 }
 
