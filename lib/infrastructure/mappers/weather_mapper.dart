@@ -7,11 +7,13 @@ import 'package:meteored_report/infrastructure/models/hourly_weather_model.dart'
 import 'package:meteored_report/infrastructure/models/response_weather.dart';
 
 class WeatherMapper {
-  static Weather weatherResponseToEntity(WeatherResponse weatherResponse) {
+  static Weather weatherResponseToEntity(
+    WeatherResponse weatherResponse, {
+    DateTime? now,
+  }) {
+    final currentDateTime = now ?? DateTime.now();
     final currentWeather = weatherResponse.currentWeather;
-    final today = weatherResponse.days.isEmpty
-        ? null
-        : weatherResponse.days.first;
+    final today = _findTodayForecast(weatherResponse.days, currentDateTime);
 
     return Weather(
       temperature: currentWeather.temp,
@@ -30,7 +32,15 @@ class WeatherMapper {
       dailyForecast: weatherResponse.days.map(dailyWeatherToEntity).toList(),
       hourlyForecast: today == null
           ? []
-          : today.hours.map(hourlyWeatherToEntity).toList(),
+          : today.hours
+                .where((hourlyWeather) {
+                  return _isCurrentOrFutureHour(
+                    hourlyWeather.datetime,
+                    currentDateTime,
+                  );
+                })
+                .map(hourlyWeatherToEntity)
+                .toList(),
     );
   }
 
@@ -80,5 +90,36 @@ class WeatherMapper {
       conditions: hourlyWeather.conditions,
       icon: hourlyWeather.icon,
     );
+  }
+
+  static daily_model.DailyWeather? _findTodayForecast(
+    List<daily_model.DailyWeather> days,
+    DateTime now,
+  ) {
+    if (days.isEmpty) return null;
+
+    final today = _formatDate(now);
+
+    for (final day in days) {
+      if (day.datetime == today) return day;
+    }
+
+    return days.first;
+  }
+
+  static bool _isCurrentOrFutureHour(String time, DateTime now) {
+    final hour = int.tryParse(time.split(':').first);
+
+    if (hour == null) return true;
+
+    return hour >= now.hour;
+  }
+
+  static String _formatDate(DateTime date) {
+    final year = date.year.toString().padLeft(4, '0');
+    final month = date.month.toString().padLeft(2, '0');
+    final day = date.day.toString().padLeft(2, '0');
+
+    return '$year-$month-$day';
   }
 }

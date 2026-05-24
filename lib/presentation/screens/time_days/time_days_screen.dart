@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:meteored_report/config/helpers/weather_icon_mapper.dart';
 
 import '../../providers/providers.dart';
 
@@ -37,7 +38,8 @@ class _WeatherCard extends ConsumerWidget {
         subtitle: Text(weather.conditions),
         children: [
           ListTile(
-            leading: const Icon(Icons.thermostat),
+            //leading: const Icon(Icons.thermostat),
+            leading: Icon(WeatherIconMapper.getIcon(weather.icon)),
             title: const Text('Temperatura'),
             subtitle: Text('${weather.temperature.toStringAsFixed(1)} C'),
           ),
