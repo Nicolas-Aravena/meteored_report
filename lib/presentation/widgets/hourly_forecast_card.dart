@@ -45,9 +45,7 @@ class _HourlyForecastCardState extends State<HourlyForecastCard> {
               height: 130,
               child: Stack(
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 20),
-                    child: Scrollbar(
+                  Scrollbar(
                       controller: _scrollController,
                       thumbVisibility: true,
                       thickness: 6,
@@ -70,7 +68,6 @@ class _HourlyForecastCardState extends State<HourlyForecastCard> {
                         },
                       ),
                     ),
-                  ),
                   AnimatedBuilder(
                     animation: _scrollController,
                     builder: (context, _) {
@@ -83,10 +80,6 @@ class _HourlyForecastCardState extends State<HourlyForecastCard> {
                       final offset = positionReady
                           ? _scrollController.offset.clamp(0.0, maxScroll)
                           : 0.0;
-                      final progress = maxScroll == 0
-                          ? 0.0
-                          : offset / maxScroll;
-
                       return Stack(
                         children: [
                           if (offset > 0)
@@ -107,12 +100,12 @@ class _HourlyForecastCardState extends State<HourlyForecastCard> {
                                 alignment: Alignment.centerRight,
                               ),
                             ),
-                          Positioned(
-                            left: 0,
-                            right: 0,
-                            bottom: 0,
-                            child: _HourScrollIndicator(progress: progress),
-                          ),
+                          // Positioned(
+                          //   left: 0,
+                          //   right: 0,
+                          //   bottom: 0,
+                          //   child: _HourScrollIndicator(progress: progress),
+                          // ),
                         ],
                       );
                     },
@@ -147,51 +140,6 @@ class _SideShade extends StatelessWidget {
           ),
         ),
       ),
-    );
-  }
-}
-
-class _HourScrollIndicator extends StatelessWidget {
-  final double progress;
-
-  const _HourScrollIndicator({required this.progress});
-
-  @override
-  Widget build(BuildContext context) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        const barWidth = 6.0;
-        final left = (constraints.maxWidth - barWidth) * progress;
-
-        return SizedBox(
-          height: 18,
-          child: Stack(
-            alignment: Alignment.centerLeft,
-            children: [
-              Center(
-                child: Container(
-                  height: 3,
-                  decoration: BoxDecoration(
-                    color: Colors.black12,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                ),
-              ),
-              Positioned(
-                left: left,
-                child: Container(
-                  width: barWidth,
-                  height: 18,
-                  decoration: BoxDecoration(
-                    color: Colors.black54,
-                    borderRadius: BorderRadius.circular(20),
-                  ),
-                ),
-              ),
-            ],
-          ),
-        );
-      },
     );
   }
 }
