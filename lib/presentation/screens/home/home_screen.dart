@@ -58,7 +58,7 @@ class HomeScreen extends ConsumerWidget {
                                   ),
 
                                   Text(
-                                    '5:29 PM',
+                                    TimeOfDay.now().format(context),
                                     style: TextStyle(
                                       fontSize: 22,
                                       fontWeight: FontWeight.bold,
@@ -105,6 +105,7 @@ class HomeScreen extends ConsumerWidget {
                                       padding: const EdgeInsets.all(12),
                                       decoration: BoxDecoration(
                                         border: Border.all(color: Colors.grey),
+                                        borderRadius: BorderRadius.circular(12),
                                       ),
 
                                       child: Column(
@@ -119,12 +120,13 @@ class HomeScreen extends ConsumerWidget {
                                       ),
                                     ),
                                   ),
-
+                                  const SizedBox(width: 16),
                                   Expanded(
                                     child: Container(
-                                      padding: const EdgeInsets.all(12),
-                                      decoration: BoxDecoration(
-                                        border: Border.all(color: Colors.grey),
+                                    padding: const EdgeInsets.all(12),
+                                    decoration: BoxDecoration(
+                                      border: Border.all(color: Colors.grey),
+                                      borderRadius: BorderRadius.circular(12),
                                       ),
                                       child: Column(
                                         children: [
