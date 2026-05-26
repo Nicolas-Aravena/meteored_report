@@ -11,9 +11,8 @@ class WeatherMapper {
     WeatherResponse weatherResponse, {
     DateTime? now,
   }) {
-    final currentDateTime = now ?? DateTime.now();
     final currentWeather = weatherResponse.currentWeather;
-    final today = _findTodayForecast(weatherResponse.days, currentDateTime);
+    final today = _findTodayForecast(weatherResponse.days, now ?? DateTime.now());
 
     return Weather(
       temperature: currentWeather.temp,
@@ -32,15 +31,7 @@ class WeatherMapper {
       dailyForecast: weatherResponse.days.map(dailyWeatherToEntity).toList(),
       hourlyForecast: today == null
           ? []
-          : today.hours
-                .where((hourlyWeather) {
-                  return _isCurrentOrFutureHour(
-                    hourlyWeather.datetime,
-                    currentDateTime,
-                  );
-                })
-                .map(hourlyWeatherToEntity)
-                .toList(),
+          : today.hours.map(hourlyWeatherToEntity).toList(),
     );
   }
 
@@ -105,14 +96,6 @@ class WeatherMapper {
     }
 
     return days.first;
-  }
-
-  static bool _isCurrentOrFutureHour(String time, DateTime now) {
-    final hour = int.tryParse(time.split(':').first);
-
-    if (hour == null) return true;
-
-    return hour >= now.hour;
   }
 
   static String _formatDate(DateTime date) {

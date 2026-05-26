@@ -37,9 +37,11 @@ final  appRouter = GoRouter(
     ),
 
     GoRoute(
-      path: '/time_days',
+      path: '/time_days/:dayIndex',
       name: TimeDaysScreen.name,
-      builder: ( context,  state) => TimeDaysScreen()
+      builder: ( context,  state) => TimeDaysScreen(
+        dayIndex: int.parse(state.pathParameters['dayIndex']!),
+      ),
     ),
 
     GoRoute(
