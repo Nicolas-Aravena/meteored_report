@@ -35,7 +35,7 @@ class TimeDaysScreen extends ConsumerWidget {
                         _DayDetailCard(
                           dayName: getDayName(dayIndex, formatShortDate(day.date)),
                           date: formatShortDate(day.date),
-                          icon: getWeatherIcon(day.conditions),
+                          icon: getWeatherIcon(day.conditions, icon: day.icon),
                           max: '${day.tempMax.toStringAsFixed(1)} C°',
                           min: '${day.tempMin.toStringAsFixed(1)} C°',
                           wind: '${day.windSpeed.toStringAsFixed(1)} km/h',
@@ -43,7 +43,7 @@ class TimeDaysScreen extends ConsumerWidget {
                         ),
                         const SizedBox(height: 20),
                         HourlyForecastCard(
-                          hourlyForecast: weather.hourlyForecast,
+                          hourlyForecast: day.hours,
                         ),
                         const SizedBox(height: 20),
                         _ExtraDataCard(day: day),

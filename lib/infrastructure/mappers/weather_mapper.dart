@@ -89,6 +89,7 @@ class WeatherMapper {
       icon: dailyWeather.icon,
       sunrise: dailyWeather.sunrise,
       sunset: dailyWeather.sunset,
+      hours: dailyWeather.hours.map(hourlyWeatherToEntity).toList(),
     );
   }
 

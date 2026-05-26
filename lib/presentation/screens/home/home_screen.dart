@@ -79,8 +79,8 @@ class HomeScreen extends ConsumerWidget {
                                 mainAxisAlignment:
                                     MainAxisAlignment.spaceAround,
                                 children: [
-                                  const Icon(
-                                    Icons.wb_sunny,
+                                  Icon(
+                                    getWeatherIcon(weather.conditions, icon: weather.icon),
                                     size: 90,
                                     color: Colors.orange,
                                   ),
@@ -176,7 +176,7 @@ class HomeScreen extends ConsumerWidget {
 
                             date: formatShortDate(day.date),
 
-                            icon: getWeatherIcon(day.conditions),
+                            icon: getWeatherIcon(day.conditions, icon: day.icon),
 
                             max: '${day.tempMax.toInt()}°',
 

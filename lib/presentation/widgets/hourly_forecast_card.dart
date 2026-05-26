@@ -61,7 +61,7 @@ class _HourlyForecastCardState extends State<HourlyForecastCard> {
                             padding: const EdgeInsets.symmetric(horizontal: 12),
                             child: HourItem(
                               hour: formatSimpleHour(hourWeather.time),
-                              icon: getWeatherIcon(hourWeather.conditions),
+                              icon: getWeatherIcon(hourWeather.conditions, icon: hourWeather.icon),
                               temp: '${hourWeather.temperature.toInt()}\u00B0',
                             ),
                           );
@@ -184,23 +184,60 @@ String formatSimpleHour(String time) {
   return '$simpleHour:$simpleMinute$period';
 }
 
-IconData getWeatherIcon(String condition) {
-  final text = condition.toLowerCase();
+IconData getWeatherIcon(String conditions, {String? icon}) {
+  debugPrint('getWeatherIcon -> conditions: "$conditions", icon: "$icon"');
 
-  if (text.contains('rain')) {
+  if (icon != null) {
+    final i = icon.toLowerCase();
+    switch (i) {
+      case 'clear-day':
+      case 'clear-night':
+        return Icons.wb_sunny;
+      case 'cloudy':
+      case 'partly-cloudy-day':
+      case 'partly-cloudy-night':
+        return Icons.cloud;
+      case 'rain':
+      case 'drizzle':
+      case 'showers-day':
+      case 'showers-night':
+        return Icons.water_drop;
+      case 'thunder-rain':
+      case 'thunder-showers-day':
+      case 'thunder-showers-night':
+        return Icons.thunderstorm;
+      case 'snow':
+      case 'snow-showers-day':
+      case 'snow-showers-night':
+        return Icons.ac_unit;
+      case 'fog':
+        return Icons.foggy;
+      case 'wind':
+        return Icons.air;
+    }
+  }
+
+  final text = conditions.toLowerCase();
+  if (text.contains('rain') || text.contains('drizzle')) {
     return Icons.water_drop;
   }
-
-  if (text.contains('cloud')) {
+  if (text.contains('cloud') || text.contains('overcast') || text.contains('cloudy') || text.contains('nublado')) {
     return Icons.cloud;
   }
-
-  if (text.contains('storm')) {
+  if (text.contains('storm') || text.contains('thunder') || text.contains('tormenta')) {
     return Icons.thunderstorm;
   }
-
-  if (text.contains('clear')) {
+  if (text.contains('clear') || text.contains('sunny') || text.contains('soleado') || text.contains('despej')) {
     return Icons.wb_sunny;
+  }
+  if (text.contains('snow') || text.contains('nieve') || text.contains('ice') || text.contains('sleet') || text.contains('hielo')) {
+    return Icons.ac_unit;
+  }
+  if (text.contains('fog') || text.contains('mist') || text.contains('neblina') || text.contains('bruma')) {
+    return Icons.foggy;
+  }
+  if (text.contains('wind') || text.contains('viento')) {
+    return Icons.air;
   }
 
   return Icons.wb_cloudy;

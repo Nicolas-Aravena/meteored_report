@@ -70,6 +70,8 @@ class DailyWeather {
   final String sunrise;
   final String sunset;
 
+  final List<HourlyWeather> hours;
+
   DailyWeather({
     required this.date,
     required this.tempMax,
@@ -94,6 +96,7 @@ class DailyWeather {
     required this.icon,
     required this.sunrise,
     required this.sunset,
+    required this.hours,
   });
 }
 
