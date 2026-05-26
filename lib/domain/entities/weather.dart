@@ -45,9 +45,23 @@ class DailyWeather {
 
   final double tempMax;
   final double tempMin;
+  final double temperature;
+  final double feelsLike;
+  final double feelsLikeMax;
+  final double feelsLikeMin;
+  final double dewPoint;
 
   final double humidity;
   final double windSpeed;
+  final double windGust;
+  final double pressure;
+  final double cloudCover;
+  final double visibility;
+  final double uvIndex;
+
+  final double precipitation;
+  final double precipitationProb;
+  final double moonPhase;
 
   final String conditions;
   final String description;
@@ -60,8 +74,21 @@ class DailyWeather {
     required this.date,
     required this.tempMax,
     required this.tempMin,
+    required this.temperature,
+    required this.feelsLike,
+    required this.feelsLikeMax,
+    required this.feelsLikeMin,
+    required this.dewPoint,
     required this.humidity,
     required this.windSpeed,
+    required this.windGust,
+    required this.pressure,
+    required this.cloudCover,
+    required this.visibility,
+    required this.uvIndex,
+    required this.precipitation,
+    required this.precipitationProb,
+    required this.moonPhase,
     required this.conditions,
     required this.description,
     required this.icon,

@@ -12,21 +12,30 @@ class WeatherMapper {
     DateTime? now,
   }) {
     final currentWeather = weatherResponse.currentWeather;
-    final today = _findTodayForecast(weatherResponse.days, now ?? DateTime.now());
+    final nowTime = now ?? DateTime.now();
+    final today = _findTodayForecast(weatherResponse.days, nowTime);
+
+    final currentHour = _findCurrentHour(today, nowTime);
+
+    final temperature = currentHour?.temp ?? currentWeather.temp;
+    final conditions = currentHour?.conditions ?? currentWeather.conditions;
+    final icon = currentHour?.icon ?? currentWeather.icon;
+    final humidity = currentHour?.humidity ?? currentWeather.humidity;
+    final windSpeed = currentHour?.windSpeed ?? currentWeather.windSpeed;
 
     return Weather(
-      temperature: currentWeather.temp,
+      temperature: temperature,
       feelsLike: currentWeather.feelsLike,
-      humidity: currentWeather.humidity,
-      windSpeed: currentWeather.windSpeed,
+      humidity: humidity,
+      windSpeed: windSpeed,
       windDirection: currentWeather.windDirection,
       pressure: currentWeather.pressure,
       visibility: currentWeather.visibility,
       cloudCover: currentWeather.cloudCover,
       uvIndex: currentWeather.uvIndex,
-      conditions: currentWeather.conditions,
+      conditions: conditions,
       description: weatherResponse.description,
-      icon: currentWeather.icon,
+      icon: icon,
       datetime: currentWeather.datetime,
       dailyForecast: weatherResponse.days.map(dailyWeatherToEntity).toList(),
       hourlyForecast: today == null
@@ -60,8 +69,21 @@ class WeatherMapper {
       date: dailyWeather.datetime,
       tempMax: dailyWeather.tempMax,
       tempMin: dailyWeather.tempMin,
+      temperature: dailyWeather.temp,
+      feelsLike: dailyWeather.feelsLike,
+      feelsLikeMax: dailyWeather.feelsLikeMax,
+      feelsLikeMin: dailyWeather.feelsLikeMin,
+      dewPoint: dailyWeather.dew,
       humidity: dailyWeather.humidity,
       windSpeed: dailyWeather.windSpeed,
+      windGust: dailyWeather.windGust,
+      pressure: dailyWeather.pressure,
+      cloudCover: dailyWeather.cloudCover,
+      visibility: dailyWeather.visibility,
+      uvIndex: dailyWeather.uvIndex,
+      precipitation: dailyWeather.precip,
+      precipitationProb: dailyWeather.precipprob,
+      moonPhase: dailyWeather.moonphase,
       conditions: dailyWeather.conditions,
       description: dailyWeather.description,
       icon: dailyWeather.icon,
@@ -96,6 +118,21 @@ class WeatherMapper {
     }
 
     return days.first;
+  }
+
+  static hourly_model.HourlyWeather? _findCurrentHour(
+    daily_model.DailyWeather? today,
+    DateTime now,
+  ) {
+    if (today == null) return null;
+
+    final hourStr = now.hour.toString().padLeft(2, '0');
+
+    for (final hour in today.hours) {
+      if (hour.datetime.startsWith(hourStr)) return hour;
+    }
+
+    return null;
   }
 
   static String _formatDate(DateTime date) {

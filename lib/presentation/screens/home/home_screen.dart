@@ -67,7 +67,7 @@ class HomeScreen extends ConsumerWidget {
 
                                   Text(
                                     formatShortDate(weather.dailyForecast.first.date),
-                                    style: TextStyle(fontSize: 20),
+                                    style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,),
                                   ),
                                 ],
                               ),
@@ -110,11 +110,13 @@ class HomeScreen extends ConsumerWidget {
 
                                       child: Column(
                                         children: [
-                                          Text('Max'),
+                                          Text('MAX'),
                                           SizedBox(height: 5),
                                           Text(
                                             '${weather.dailyForecast.first.tempMax.toStringAsFixed(1)} C°',
-                                            style: TextStyle(fontSize: 22),
+                                            style: TextStyle(
+                                              fontSize: 22,
+                                              fontWeight: FontWeight.bold,),
                                           ),
                                         ],
                                       ),
@@ -130,11 +132,13 @@ class HomeScreen extends ConsumerWidget {
                                       ),
                                       child: Column(
                                         children: [
-                                          Text('Min'),
+                                          Text('MIN'),
                                           SizedBox(height: 5),
                                           Text(
                                             '${weather.dailyForecast.first.tempMin.toStringAsFixed(1)} C°',
-                                            style: TextStyle(fontSize: 22),
+                                            style: TextStyle(
+                                              fontSize: 22, 
+                                              fontWeight: FontWeight.bold,),
                                           ),
                                         ],
                                       ),
