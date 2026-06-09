@@ -20,7 +20,8 @@ class ThemeChangerScreen extends ConsumerWidget {
         title: const Text('Theme changer'),
         actions: [
           IconButton(
-            icon: Icon(isDarkmode ? Icons.dark_mode_outlined : Icons.light_mode_outlined ),
+            icon: Icon(isDarkmode ? Icons.dark_mode_outlined : Icons.light_mode_outlined, size: 50,  ),
+            
             
             onPressed: (){
 

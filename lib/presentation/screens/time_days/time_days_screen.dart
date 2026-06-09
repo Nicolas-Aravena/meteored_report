@@ -42,9 +42,11 @@ class TimeDaysScreen extends ConsumerWidget {
                           humidity: '${day.humidity.toInt()}%',
                         ),
                         const SizedBox(height: 20),
+                        /*
                         HourlyForecastCard(
                           hourlyForecast: day.hours,
                         ),
+                        */
                         const SizedBox(height: 20),
                         _ExtraDataCard(day: day),
                         const SizedBox(height: 20),
@@ -113,6 +115,7 @@ class _DayDetailCard extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
+                /*
                 Text(
                   TimeOfDay.now().format(context),
                   style: TextStyle(
@@ -120,6 +123,7 @@ class _DayDetailCard extends StatelessWidget {
                     fontWeight: FontWeight.bold,
                   ),
                 ),
+                */
                 Text(
                   date,
                   style: const TextStyle(fontSize: 20,fontWeight: FontWeight.bold,),

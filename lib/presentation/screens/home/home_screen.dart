@@ -56,7 +56,7 @@ class HomeScreen extends ConsumerWidget {
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
-
+                                  /*
                                   Text(
                                     TimeOfDay.now().format(context),
                                     style: TextStyle(
@@ -64,7 +64,7 @@ class HomeScreen extends ConsumerWidget {
                                       fontWeight: FontWeight.bold,
                                     ),
                                   ),
-
+                                  */
                                   Text(
                                     formatShortDate(weather.dailyForecast.first.date),
                                     style: TextStyle(fontSize: 20,fontWeight: FontWeight.bold,),
