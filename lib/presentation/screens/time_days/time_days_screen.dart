@@ -42,11 +42,10 @@ class TimeDaysScreen extends ConsumerWidget {
                           humidity: '${day.humidity.toInt()}%',
                         ),
                         const SizedBox(height: 20),
-                        /*
+                        
                         HourlyForecastCard(
                           hourlyForecast: day.hours,
                         ),
-                        */
                         const SizedBox(height: 20),
                         _ExtraDataCard(day: day),
                         const SizedBox(height: 20),
@@ -122,8 +121,9 @@ class _DayDetailCard extends StatelessWidget {
                     fontSize: 22,
                     fontWeight: FontWeight.bold,
                   ),
+                 
                 ),
-                */
+                 */
                 Text(
                   date,
                   style: const TextStyle(fontSize: 20,fontWeight: FontWeight.bold,),
@@ -200,10 +200,52 @@ class _DayDetailCard extends StatelessWidget {
   }
 }
 
-class _ExtraDataCard extends StatelessWidget {
+class _InfoItem {
+  final IconData icon;
+  final String label;
+  final String value;
+  const _InfoItem(this.icon, this.label, this.value);
+}
+
+class _ExtraDataCard extends StatefulWidget {
   final DailyWeather day;
 
   const _ExtraDataCard({required this.day});
+
+  @override
+  State<_ExtraDataCard> createState() => _ExtraDataCardState();
+}
+
+class _ExtraDataCardState extends State<_ExtraDataCard> {
+  late List<_InfoItem> _items;
+  late List<int> _pairOrder;
+
+  @override
+  void initState() {
+    super.initState();
+    _items = _buildInfoItems(widget.day);
+    _pairOrder = List.generate((_items.length + 1) ~/ 2, (i) => i);
+  }
+
+  List<_InfoItem> _buildInfoItems(DailyWeather day) {
+    return [
+      _InfoItem(Icons.air, 'Viento', '${day.windSpeed.toStringAsFixed(1)} km/h'),
+      _InfoItem(Icons.air, 'Ráfaga viento', '${day.windGust.toStringAsFixed(1)} km/h'),
+      _InfoItem(Icons.water_drop, 'Humedad', '${day.humidity.toInt()}%'),
+      _InfoItem(Icons.water, 'Punto de rocío', '${day.dewPoint.toStringAsFixed(1)}°'),
+      _InfoItem(Icons.thermostat, 'Temp. promedio', '${day.temperature.toStringAsFixed(1)}°'),
+      _InfoItem(Icons.thermostat, 'Sensación térmica', '${day.feelsLike.toStringAsFixed(1)}°'),
+      _InfoItem(Icons.thermostat, 'Sensación max', '${day.feelsLikeMax.toStringAsFixed(1)}°'),
+      _InfoItem(Icons.thermostat, 'Sensación min', '${day.feelsLikeMin.toStringAsFixed(1)}°'),
+      _InfoItem(Icons.speed, 'Presión', '${day.pressure.toStringAsFixed(0)} hPa'),
+      _InfoItem(Icons.cloud, 'Cobertura nubes', '${day.cloudCover.toStringAsFixed(0)}%'),
+      _InfoItem(Icons.visibility, 'Visibilidad', '${day.visibility.toStringAsFixed(1)} km'),
+      _InfoItem(Icons.wb_sunny, 'Índice UV', day.uvIndex.toStringAsFixed(1)),
+      _InfoItem(Icons.water_drop, 'Precipitación', '${day.precipitation.toStringAsFixed(1)} mm'),
+      _InfoItem(Icons.percent, 'Prob. lluvia', '${day.precipitationProb.toStringAsFixed(0)}%'),
+      _InfoItem(Icons.dark_mode, 'Fase lunar', _moonPhaseName(day.moonPhase)),
+    ];
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -224,86 +266,59 @@ class _ExtraDataCard extends StatelessWidget {
               ),
             ),
             const SizedBox(height: 16),
-            Wrap(
-              spacing: 12,
-              runSpacing: 12,
-              children: [
-                _InfoContainer(
-                  icon: Icons.thermostat,
-                  label: 'Viento',
-                  value: '${day.windSpeed.toStringAsFixed(1)} km/h',
-                ),
-                _InfoContainer(
-                  icon: Icons.thermostat,
-                  label: 'Humedad',
-                  value: '${day.humidity.toInt()}%',
-                ),
-                _InfoContainer(
-                  icon: Icons.thermostat,
-                  label: 'Temp. promedio',
-                  value: '${day.temperature.toStringAsFixed(1)}°',
-                ),
-                _InfoContainer(
-                  icon: Icons.thermostat,
-                  label: 'Sensación térmica',
-                  value: '${day.feelsLike.toStringAsFixed(1)}°',
-                ),
-                _InfoContainer(
-                  icon: Icons.thermostat,
-                  label: 'Sensación max',
-                  value: '${day.feelsLikeMax.toStringAsFixed(1)}°',
-                ),
-                _InfoContainer(
-                  icon: Icons.thermostat,
-                  label: 'Sensación min',
-                  value: '${day.feelsLikeMin.toStringAsFixed(1)}°',
-                ),
-                _InfoContainer(
-                  icon: Icons.water,
-                  label: 'Punto de rocío',
-                  value: '${day.dewPoint.toStringAsFixed(1)}°',
-                ),
-                _InfoContainer(
-                  icon: Icons.air,
-                  label: 'Ráfaga viento',
-                  value: '${day.windGust.toStringAsFixed(1)} km/h',
-                ),
-                _InfoContainer(
-                  icon: Icons.speed,
-                  label: 'Presión',
-                  value: '${day.pressure.toStringAsFixed(0)} hPa',
-                ),
-                _InfoContainer(
-                  icon: Icons.cloud,
-                  label: 'Cobertura nubes',
-                  value: '${day.cloudCover.toStringAsFixed(0)}%',
-                ),
-                _InfoContainer(
-                  icon: Icons.visibility,
-                  label: 'Visibilidad',
-                  value: '${day.visibility.toStringAsFixed(1)} km',
-                ),
-                _InfoContainer(
-                  icon: Icons.wb_sunny,
-                  label: 'Índice UV',
-                  value: day.uvIndex.toStringAsFixed(1),
-                ),
-                _InfoContainer(
-                  icon: Icons.water_drop,
-                  label: 'Precipitación',
-                  value: '${day.precipitation.toStringAsFixed(1)} mm',
-                ),
-                _InfoContainer(
-                  icon: Icons.percent,
-                  label: 'Prob. lluvia',
-                  value: '${day.precipitationProb.toStringAsFixed(0)}%',
-                ),
-                _InfoContainer(
-                  icon: Icons.dark_mode,
-                  label: 'Fase lunar',
-                  value: _moonPhaseName(day.moonPhase),
-                ),
-              ],
+            ReorderableListView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              buildDefaultDragHandles: false,
+              itemCount: _pairOrder.length,
+              onReorder: (oldIndex, newIndex) {
+                setState(() {
+                  if (newIndex > oldIndex) newIndex--;
+                  final item = _pairOrder.removeAt(oldIndex);
+                  _pairOrder.insert(newIndex, item);
+                });
+              },
+              itemBuilder: (context, index) {
+                final pairIdx = _pairOrder[index];
+                final firstIdx = pairIdx * 2;
+                final secondIdx = firstIdx + 1;
+                final hasSecond = secondIdx < _items.length;
+
+                return Padding(
+                  key: ValueKey(pairIdx),
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Row(
+                    children: [
+                      ReorderableDragStartListener(
+                        index: index,
+                        child: const Padding(
+                          padding: EdgeInsets.only(right: 4),
+                          child: Icon(Icons.drag_indicator, color: Colors.grey),
+                        ),
+                      ),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: _InfoContainer(
+                          icon: _items[firstIdx].icon,
+                          label: _items[firstIdx].label,
+                          value: _items[firstIdx].value,
+                        ),
+                      ),
+                      if (hasSecond) ...[
+                        const SizedBox(width: 12),
+                        Expanded(
+                          child: _InfoContainer(
+                            icon: _items[secondIdx].icon,
+                            label: _items[secondIdx].label,
+                            value: _items[secondIdx].value,
+                          ),
+                        ),
+                      ] else
+                        const Expanded(child: SizedBox()),
+                    ],
+                  ),
+                );
+              },
             ),
           ],
         ),
@@ -337,7 +352,6 @@ class _InfoContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: (MediaQuery.of(context).size.width - 100) / 2,
       padding: const EdgeInsets.all(10),
       decoration: BoxDecoration(
         border: Border.all(color: Colors.grey),
@@ -368,4 +382,3 @@ class _InfoContainer extends StatelessWidget {
     );
   }
 }
-
