@@ -37,6 +37,7 @@ class WeatherMapper {
       description: weatherResponse.description,
       icon: icon,
       datetime: currentWeather.datetime,
+      resolvedAddress: weatherResponse.resolvedAddress,
       dailyForecast: weatherResponse.days.map(dailyWeatherToEntity).toList(),
       hourlyForecast: today == null
           ? []
@@ -58,6 +59,7 @@ class WeatherMapper {
     icon: currentWeather.icon,
     datetime: currentWeather.datetime,
     description: '',
+    resolvedAddress: '',
     dailyForecast: [],
     hourlyForecast: [],
   );

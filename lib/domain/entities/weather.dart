@@ -17,6 +17,7 @@ class Weather {
   final String icon;
 
   final String datetime;
+  final String resolvedAddress;
 
   final List<DailyWeather> dailyForecast;
   final List<HourlyWeather> hourlyForecast;
@@ -35,6 +36,7 @@ class Weather {
     required this.description,
     required this.icon,
     required this.datetime,
+    required this.resolvedAddress,
     required this.dailyForecast,
     required this.hourlyForecast,
   });

@@ -2,6 +2,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:meteored_report/domain/entities/weather.dart';
 import 'package:meteored_report/presentation/providers/weather/weahter_repository_provider.dart';
 
+class CurrentLocationNotifier extends Notifier<String> {
+  @override
+  String build() => 'pitrufquen';
+
+  void update(String location) => state = location;
+}
+
+final currentLocationProvider =
+    NotifierProvider<CurrentLocationNotifier, String>(
+  CurrentLocationNotifier.new,
+);
+
 final currentWeatherProvider = FutureProvider.family<Weather, String>((
   ref,
   location,

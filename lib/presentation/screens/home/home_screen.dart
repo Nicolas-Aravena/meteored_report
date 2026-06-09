@@ -13,13 +13,14 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final scaffoldKey = GlobalKey<ScaffoldState>();
-    final weatherAsync = ref.watch(currentWeatherProvider('pitrufquen'));
+    final currentLocation = ref.watch(currentLocationProvider);
+    final weatherAsync = ref.watch(currentWeatherProvider(currentLocation));
 
     return weatherAsync.when(
       data: (weather) => Scaffold(
         key: scaffoldKey,
 
-        appBar: AppBar(title: const Text('Pitrufquén')),
+        appBar: AppBar(title: Text(weather.resolvedAddress.isNotEmpty ? weather.resolvedAddress : currentLocation)),
 
         drawer: SideMenu(scaffoldKey: scaffoldKey),
 
