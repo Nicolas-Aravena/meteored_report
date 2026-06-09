@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:meteored_report/infrastructure/datasources/geocoding_datasource.dart';
 import 'package:meteored_report/infrastructure/models/geo_location_model.dart';
+import 'package:meteored_report/infrastructure/models/saved_location_model.dart';
 import 'package:meteored_report/presentation/providers/weather/weather_providers.dart';
+import 'package:meteored_report/presentation/providers/weather/saved_locations_provider.dart';
 
 class SearchLocationScreen extends ConsumerStatefulWidget {
   static const String name = 'Search_screen';
@@ -76,10 +78,12 @@ class _SearchLocationScreenState
   }
 
   void _selectLocation(GeoLocation location) {
-    ref.read(currentLocationProvider.notifier).update(
-      '${location.latitude},${location.longitude}',
-    );
+    final query = '${location.latitude},${location.longitude}';
+    ref.read(currentLocationProvider.notifier).update(query);
     ref.read(currentLocationNameProvider.notifier).update(location.name);
+    ref.read(savedLocationsProvider.notifier).addLocation(
+      SavedLocation(name: location.name, query: query),
+    );
     context.pop();
   }
 

@@ -1,6 +1,7 @@
 export 'package:meteored_report/presentation/screens/settings_screen/settings_screen.dart';
 export 'package:meteored_report/presentation/screens/saved_location/saved_location_screen.dart';
 export 'package:meteored_report/presentation/screens/search/search_location_screen.dart';
+export 'package:meteored_report/presentation/screens/search/onboarding_search_screen.dart';
 export 'package:meteored_report/presentation/screens/home/home_screen.dart';
 export 'package:meteored_report/presentation/screens/humidity/humidity_screen.dart';
 export 'package:meteored_report/presentation/screens/temperature/temperature_screen.dart';
