@@ -30,6 +30,7 @@ class _ButtonsView extends ConsumerWidget {
 
   void _selectLocation(BuildContext context, WidgetRef ref, String location) {
     ref.read(currentLocationProvider.notifier).update(location);
+    ref.read(currentLocationNameProvider.notifier).update(location);
     context.pop();
   }
 

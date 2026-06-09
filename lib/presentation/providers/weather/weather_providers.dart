@@ -14,6 +14,18 @@ final currentLocationProvider =
   CurrentLocationNotifier.new,
 );
 
+class CurrentLocationNameNotifier extends Notifier<String> {
+  @override
+  String build() => 'Pitrufquén';
+
+  void update(String name) => state = name;
+}
+
+final currentLocationNameProvider =
+    NotifierProvider<CurrentLocationNameNotifier, String>(
+  CurrentLocationNameNotifier.new,
+);
+
 final currentWeatherProvider = FutureProvider.family<Weather, String>((
   ref,
   location,

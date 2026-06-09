@@ -79,6 +79,7 @@ class _SearchLocationScreenState
     ref.read(currentLocationProvider.notifier).update(
       '${location.latitude},${location.longitude}',
     );
+    ref.read(currentLocationNameProvider.notifier).update(location.name);
     context.pop();
   }
 
